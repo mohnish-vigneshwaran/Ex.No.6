@@ -1,166 +1,288 @@
-# Ex.No.6 Development of Python Code Compatible with Multiple AI Tools
+# Aim: Write and implement Python code that integrates with multiple AI tools to automate the task of interacting with APIs, comparing outputs, and generating actionable insights with Multiple AI Tools
 
-**Date:** 10/10/2025
+#AI Tools Required:
 
-**Register No.:** 212223060213
+# Explanation:
+Experiment the persona pattern as a programmer for any specific applications related with your interesting area. 
+Generate the outoput using more than one AI tool and based on the code generation analyse and discussing that. 
+Learnerss generate
 
----
+Python
+C
+Java
+using AI.
 
-## Aim
+Then
 
-To develop Python code that integrates with multiple AI tools to automate the process of interacting with APIs, generating responses for a given prompt, comparing outputs, and extracting actionable insights. This experiment demonstrates how different AI tools behave for the same task and how evaluation metrics can be applied to select the most suitable tool for a specific application.
+identify bugs
+optimise code
+explain complexity
+generate unit tests
+Finally compare manual coding versus AI-assisted coding. 
+Deliverable
 
----
+Code quality analysis.
+# Output:
+### 1. Aim
+To write and implement programs using AI-assisted programming tools and compare their effectiveness in code generation, debugging, optimization, complexity analysis and unit testing using multiple programming languages.
+### 2. AI Tools Required
+1. ChatGPT – Code generation, debugging and optimization.
+2. Google Gemini – Independent code generation and comparison.
+3. Python IDLE / VS Code – Program execution and testing.
+### 3. Project Title
+EV Battery Monitoring and Fault Detection System
+### 4. Problem Statement
+Electric vehicles require continuous monitoring of battery parameters such as voltage, current and temperature. Abnormal values can lead to battery performance issues and safety risks.
 
-## Algorithm / Procedure
+The objective is to develop a simple program that accepts battery readings, checks them against predefined illustrative limits and identifies abnormal conditions. The same functionality is implemented using Python, C and Java with assistance from multiple AI tools.
+### 5. Selected Engineering Scenario
+The program monitors three parameters:
+- Battery voltage
+- Battery current
+- Battery temperature
+It identifies the following conditions:
+- Overvoltage
+- Undervoltage
+- Overcurrent
+- Overheating
+- Normal battery condition
+Note: The limits used in this educational program are illustrative only. Actual limits must come from the battery manufacturer's specifications.
+### 6. Persona-Based Prompting
+The following prompt is given to the AI tools to generate the program.
 
-1. **Define the Objective**: Decide the task for which multiple AI tools will be evaluated.
+Prompt used in ChatGPT and Google Gemini:
+Act as an experienced software developer specializing in
+Electric Vehicle Battery Management Systems.
 
-   * Example: “Explain how to write efficient Python code for data analysis.”
+Develop a simple EV battery monitoring and fault detection
+program using Python, C and Java.
 
-2. **Select AI Tools**:
+The program should:
+1. Accept battery voltage, current and temperature.
+2. Detect overvoltage and undervoltage.
+3. Detect overcurrent.
+4. Detect overheating.
+5. Display whether the battery condition is normal or abnormal.
 
-   * OpenAI GPT for professional and concise responses.
-   * HuggingFace Transformers (e.g., GPT-2) for creative or extended responses.
+Use simple programming concepts and provide readable code.
+Also explain the working principle, identify possible bugs,
+optimize the code, analyse time complexity and generate
+suitable unit test cases.
 
-3. **Create Adapter Classes for Each Tool**:
 
-   * OpenAIAdapter: Simulates OpenAI GPT responses.
-   * HuggingFaceAdapter: Uses HuggingFace `pipeline` for text generation.
+### 7. Python Program
+Program:
+MIN_VOLTAGE = 42MAX_VOLTAGE = 54MAX_CURRENT = 30MAX_TEMP = 45def monitor_battery(voltage, current, temperature):    faults = []    if voltage < MIN_VOLTAGE:        faults.append("Undervoltage")    if voltage > MAX_VOLTAGE:        faults.append("Overvoltage")    if current > MAX_CURRENT:        faults.append("Overcurrent")    if temperature > MAX_TEMP:        faults.append("Overheating")    if faults:        return faults    return ["Battery condition is NORMAL"]v = float(input("Enter battery voltage: "))i = float(input("Enter battery current: "))t = float(input("Enter battery temperature: "))result = monitor_battery(v, i, t)for fault in result:    print(fault)
 
-4. **Send Prompt to Each Tool**:
 
-   * The same prompt is passed to all AI tools.
 
-5. **Collect Responses**:
+Sample Output 1:
+Enter battery voltage: 50
+Enter battery current: 20
+Enter battery temperature: 35
 
-   * Store outputs from each AI tool for comparison.
+Battery condition is NORMAL
 
-6. **Evaluate Outputs**:
 
-   * Metrics include:
+Sample Output 2:
+Enter battery voltage: 40
+Enter battery current: 35
+Enter battery temperature: 50
 
-     * Word count / length
-     * Relevance to prompt
-     * Clarity and actionable insight
-   * Generate a comparative report of AI outputs.
+Undervoltage
+Overcurrent
+Overheating
 
-7. **Generate Actionable Insights**:
 
-   * Decide which tool provides more contextually useful and efficient answers.
+### 8. C Program
+Program:
+#include <stdio.h>
 
-8. **Document Results**:
+int main()
+{
+    float voltage, current, temperature;
+    int fault = 0;
 
-   * Capture outputs, evaluation, and analysis.
+    printf("Enter battery voltage: ");
+    scanf("%f", &voltage);
 
----
+    printf("Enter battery current: ");
+    scanf("%f", &current);
 
-## Python Code
+    printf("Enter battery temperature: ");
+    scanf("%f", &temperature);
 
-```python
-from transformers import pipeline
-import random
+    if (voltage < 42) {
+        printf("Undervoltage\n");
+        fault = 1;
+    }
 
-# Mock Adapter for OpenAI (simulated)
-class OpenAIAdapter:
-    def get_response(self, prompt):
-        responses = [
-            "As a programmer, I recommend using modular functions for better code reusability.",
-            "To optimize the application, focus on algorithm efficiency and clean code practices."
-        ]
-        return random.choice(responses)
+    if (voltage > 54) {
+        printf("Overvoltage\n");
+        fault = 1;
+    }
 
-# Adapter for HuggingFace Transformers
-class HuggingFaceAdapter:
-    def __init__(self):
-        self.generator = pipeline("text-generation", model="gpt2")
-    
-    def get_response(self, prompt):
-        response = self.generator(prompt, max_length=50, num_return_sequences=1)
-        return response[0]['generated_text']
+    if (current > 30) {
+        printf("Overcurrent\n");
+        fault = 1;
+    }
 
-# Evaluation Function
-def evaluate_responses(responses):
-    insights = []
-    for tool, text in responses.items():
-        length = len(text.split())
-        insights.append(f"{tool} produced {length} words.")
-    return "\n".join(insights)
+    if (temperature > 45) {
+        printf("Overheating\n");
+        fault = 1;
+    }
 
-# Main execution
-prompt = "Explain how to write efficient Python code for data analysis."
+    if (fault == 0) {
+        printf("Battery condition is NORMAL\n");
+    }
 
-tools = {
-    "OpenAI GPT": OpenAIAdapter(),
-    "HuggingFace GPT-2": HuggingFaceAdapter()
+    return 0;
 }
 
-responses = {name: tool.get_response(prompt) for name, tool in tools.items()}
 
-print("=== AI Tool Responses ===")
-for tool, resp in responses.items():
-    print(f"{tool}:\n{resp}\n")
+Sample Output:
+Enter battery voltage: 50
+Enter battery current: 35
+Enter battery temperature: 30
 
-print("=== Evaluation ===")
-print(evaluate_responses(responses))
-```
+Overcurrent
 
----
 
-## Test Scenarios
+### 9. Java Program
+Program:
+import java.util.Scanner;
 
-1. **Scenario 1 – Programming Advice**
+public class EVBatteryMonitor {
 
-   * Prompt: “Explain how to write efficient Python code for data analysis.”
-   * Expected Outcome: Clear, concise steps or recommendations from AI tools.
+    public static void main(String[] args) {
 
-2. **Scenario 2 – Creative Explanation**
+        Scanner sc = new Scanner(System.in);
 
-   * Prompt: “Write a short story about a robot learning Python.”
-   * Expected Outcome: One tool may generate a creative story, another may focus on programming tips.
+        System.out.print("Enter battery voltage: ");
+        double voltage = sc.nextDouble();
 
-3. **Scenario 3 – Technical Summary**
+        System.out.print("Enter battery current: ");
+        double current = sc.nextDouble();
 
-   * Prompt: “Summarize the key features of Python 3.11.”
-   * Expected Outcome: AI outputs vary in detail, length, and clarity.
+        System.out.print("Enter battery temperature: ");
+        double temperature = sc.nextDouble();
 
----
+        boolean fault = false;
 
-## Results
+        if (voltage < 42) {
+            System.out.println("Undervoltage");
+            fault = true;
+        }
 
-**Scenario 1 – Programming Advice**
+        if (voltage > 54) {
+            System.out.println("Overvoltage");
+            fault = true;
+        }
 
-| AI Tool           | Response                                                                          | Word Count |
-| ----------------- | --------------------------------------------------------------------------------- | ---------- |
-| OpenAI GPT        | As a programmer, I recommend using modular functions for better code reusability. | 12         |
-| HuggingFace GPT-2 | Explain how to write efficient Python code for data analysis. The best way is...  | 45         |
+        if (current > 30) {
+            System.out.println("Overcurrent");
+            fault = true;
+        }
 
-**Scenario 2 – Creative Explanation** (example)
+        if (temperature > 45) {
+            System.out.println("Overheating");
+            fault = true;
+        }
 
-| AI Tool           | Response                                                                                       | Word Count |
-| ----------------- | ---------------------------------------------------------------------------------------------- | ---------- |
-| OpenAI GPT        | A robot can learn Python step by step, starting with simple functions.                         | 14         |
-| HuggingFace GPT-2 | Once upon a time, a robot named Py learned Python by exploring libraries and debugging code... | 50         |
+        if (!fault) {
+            System.out.println("Battery condition is NORMAL");
+        }
 
----
+        sc.close();
+    }
+}
 
-## Analysis
 
-* **Conciseness**: OpenAI GPT tends to produce shorter, more actionable responses.
-* **Creativity**: HuggingFace GPT-2 produces longer, more narrative responses, but may include irrelevant details.
-* **Clarity**: OpenAI GPT responses are easier to understand and implement directly.
-* **Insightfulness**: OpenAI GPT often gives professional advice; HuggingFace GPT-2 may require post-editing.
+Sample Output:
+Enter battery voltage: 50
+Enter battery current: 20
+Enter battery temperature: 35
 
-**Conclusion from Analysis**: Depending on the requirement—concise programming advice vs. creative output—one can choose the appropriate AI tool. Combining outputs from both tools can also provide comprehensive results.
+Battery condition is NORMAL
 
----
 
-## Conclusion
+### 10. Code Debugging and Bug Identification
+During code analysis, the following potential errors were identified.
+Bug	Description	Solution
+Bug 1	Using if-elif may display only the first detected fault.	Use independent if conditions.
+Bug 2	Incorrect threshold values may produce wrong results.	Verify limits with battery specifications.
+Bug 3	Missing input validation may allow negative or invalid readings.	Validate input before processing.
+Bug 4	Incorrect variable names may cause errors.	Use consistent variable names.
 
-The experiment successfully demonstrated how Python can integrate multiple AI tools to automate response generation, comparison, and insight extraction. Different AI tools exhibit distinct behaviors; some prioritize conciseness and professional advice, while others favor creativity and longer explanations. Evaluating outputs using measurable metrics allows selection of the most suitable tool for specific tasks.
+Example of an incorrect condition:
+if voltage < 42:    print("Undervoltage")elif current > 30:    print("Overcurrent")elif temperature > 45:    print("Overheating")
 
----
 
-## Final Result
 
-The Python code executed successfully. Outputs were collected, evaluated, and analyzed for multiple AI tools. Actionable insights were derived, showing that integrating multiple AI tools can significantly enhance decision-making and content generation in programming and other domains.
+Corrected approach:
+if voltage < 42:    print("Undervoltage")if current > 30:    print("Overcurrent")if temperature > 45:    print("Overheating")
+
+
+
+The corrected approach allows multiple faults to be detected simultaneously.
+### 11. Code Optimization
+The programs are optimized by:
+1. Using separate conditions to identify multiple faults.
+2. Avoiding unnecessary repeated calculations.
+3. Using meaningful variable names.
+4. Maintaining simple and readable program structures.
+5. Using reusable functions wherever appropriate.
+### 12. Time Complexity Analysis
+Programming Language	Time Complexity	Space Complexity
+Python	O(1)	O(1)
+C	O(1)	O(1)
+Java	O(1)	O(1)
+
+Explanation: The program performs a fixed number of comparisons irrespective of the input size. Therefore, its time complexity is O(1).
+
+For the Python implementation, the fault list has a maximum of four entries, so its auxiliary space is also O(1).
+### 13. Unit Testing
+The following test cases are used to verify the program.
+Test Case	Voltage (V)	Current (A)	Temperature (°C)	Expected Result
+1	50	20	35	Normal
+2	40	20	35	Undervoltage
+3	56	20	35	Overvoltage
+4	50	35	35	Overcurrent
+5	50	20	50	Overheating
+6	40	35	50	Multiple faults
+
+### 14. Comparison of Multiple AI Tools
+The same programming task is provided to ChatGPT and Google Gemini.
+Evaluation Criteria	ChatGPT	Google Gemini
+Code generation	To be evaluated	To be evaluated
+Code readability	To be evaluated	To be evaluated
+Bug identification	To be evaluated	To be evaluated
+Code optimization	To be evaluated	To be evaluated
+Complexity analysis	To be evaluated	To be evaluated
+Unit test generation	To be evaluated	To be evaluated
+
+Observation: Both AI tools can assist in generating code and identifying programming errors. Their actual performance should be compared by executing their generated programs and checking the outputs against the expected results.
+### 15. Manual Coding vs AI-Assisted Coding
+Criteria	Manual Coding	AI-Assisted Coding
+Code generation	Written manually	Generated using AI prompts
+Development time	Generally higher	Generally lower
+Debugging	Programmer identifies errors	AI suggests possible corrections
+Code optimization	Requires manual analysis	AI suggests improvements
+Learning	Improves independent coding skills	Helps understand programming concepts
+Accuracy	Depends on programmer	Requires verification
+Testing	Test cases written manually	AI can generate test cases
+
+### 16. Actionable Insights
+Based on the experiment, the following insights are obtained:
+1. AI tools help generate programs in multiple programming languages.
+2. Persona-based prompting improves the relevance of generated code.
+3. AI-assisted debugging helps identify logical and syntax errors.
+4. Code optimization improves readability and maintainability.
+5. Complexity analysis helps understand program efficiency.
+6. Unit testing helps verify the correctness of generated programs.
+7. AI-generated code must always be tested before real-world implementation.
+### 17. Result
+The EV battery monitoring and fault detection program was developed using Python, C and Java with assistance from AI programming tools. The generated programs were analysed for code quality, debugging, optimization, time complexity and unit testing.
+### 18. Conclusion
+Thus, AI-assisted programming and debugging were studied by developing an EV battery monitoring application using multiple programming languages. The experiment demonstrated that AI tools can reduce development time, assist in identifying errors, improve code readability and generate test cases. However, manual verification and testing are essential to ensure the correctness and reliability of AI-generated programs.
+# Result: The corresponding Prompt is executed successfully.
