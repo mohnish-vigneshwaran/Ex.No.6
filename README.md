@@ -1,560 +1,350 @@
 # Ex.No.6 Development of Python Code Compatible with Multiple AI Tools
-# Aim: Write and implement Python code that integrates with multiple AI tools to automate the task of interacting with APIs, comparing outputs, and generating actionable insights with Multiple AI Tools
 
-#AI Tools Required:
+# Name: mohnish vigneshwaran s 
+# Register no: 212225060165
+## Aim: Write and implement Python code that integrates with multiple AI tools to automate the task of interacting with APIs, comparing outputs, and generating actionable insights with Multiple AI Tools
 
-# Explanation:
-Experiment the persona pattern as a programmer for any specific applications related with your interesting area. 
-Generate the outoput using more than one AI tool and based on the code generation analyse and discussing that. 
-### Output
-# Multi-AI Orchestrator — Python code + instructions
-
-* Send the **same prompt** to multiple AI providers (OpenAI / ChatGPT, Anthropic Claude, Google Bard placeholder, Cohere, HuggingFace/Meta LLaMA),
-* Collect and normalize responses,
-* Compute **comparable metrics** (length, lexical overlap, Jaccard similarity, optional cosine similarity if `scikit-learn` available),
-* Produce an **actionable insights** summary and exportable reports (CSV + simple HTML),
-* Be easily extended with more adapters.
-
-The code is written to run even if you **don't have all API keys**: adapters without keys will fall back to a **mock** response so you can test the orchestration and evaluation pipeline immediately.
-
-> Important: to call real APIs you must set environment variables with API keys. See the *Configuration* section below.
-
----
-
-# How it works (short)
-
-1. Adapters implement a `BaseAIAdapter` interface (`send_prompt()`).
-2. `Orchestrator` sends the prompt concurrently to available adapters.
-3. Responses are normalized and evaluated with simple metrics.
-4. Report and actionable insights generated and saved to disk.
-
----
-
-# Requirements
-
-Optional packages (for better evaluation):
-
+## Introduction :
+The Rise of Prompt Engineering:
+Defining prompt engineering and its increasing importance in leveraging large
+language models (LLMs) and other AI tools.
+The evolution from simple prompts to complex, multi-step instructions.
+The limitations of single-model prompt engineering for intricate tasks.
+## The Need for Automation and Integration:
+Challenges in manually managing complex prompt workflows.
+Benefits of automation: efficiency, reproducibility, scalability, and exploration
+of novel AI synergies.
+Introducing the concept of integrating multiple AI tools to overcome individual
+model limitations.
+## Python as the Ideal Orchestration Language:
+Python's strengths in data science, API interaction, and rapid prototyping.
+The rich ecosystem of Python libraries relevant to AI integration (e.g., requests,
+json, SDKs).
+Ease of use and community support for Python in the AI/ML domain.
+Document Overview: Briefly outline the topics covered in the subsequent
+chapters.
+Core Concepts: Multi-AI Tool Integration
+## Defining Multi-AI Tool Integration:
+Combining the capabilities of two or more distinct AI models or services within
+a single automated workflow.
+Different levels of integration: sequential pipelines, parallel processing,
+feedback loops, and dynamic model selection.
+## Categorizing AI Tools for Integration:
+Text Generation Models (LLMs): GPT-3/4, LaMDA, open-source alternatives.
+Text Analysis Tools: Sentiment analysis, topic modeling, named entity
+recognition, summarization.
+Image/Video Generation Models: DALL-E 2, Stable Diffusion, Midjourney.
+Audio Processing Tools: Speech-to-text, text-to-speech, audio analysis.
+Data Processing and Analysis Tools: Cloud-based AI platforms, specialized AI
+services.
+## Motivations for Integration:
+Enhanced Task Performance: Achieving results beyond the capabilities of a
+single model.
+Increased Versatility: Tackling multifaceted problems requiring diverse AI
+skills.
+## Improved Robustness:
+Mitigating the weaknesses of individual models byleveraging the strengths of others.
+## Creative Exploration: 
+Discovering novel outputs and insights throughsynergistic AI interactions. Python Libraries and Frameworks for Automation
+## Essential Libraries for API Interaction:
+requests: Detailed explanation with examples of making GET and POST
+requests, handling headers, authentication, and error handling.
+json: Working with JSON data for request payloads and API responses.
+urllib.parse: Encoding and decoding URLs for API calls.
+## Leveraging AI Platform SDKs:
+Exploring SDKs for popular AI platforms (e.g., OpenAI Python library, Google
+Cloud AI Platform Client Libraries, Hugging Face Transformers library).
+# Advantages of using SDKs:
+simplified API interaction, built-in data handling, and higher-level abstractions.
+Code examples demonstrating SDK usage for different AI tasks.
+## Task Orchestration Libraries (for Complex Workflows):
+Airflow: Introduction to DAGs (Directed Acyclic Graphs), task dependencies,
+scheduling, and monitoring. Illustrative examples for AI pipelines.
+Prefect: Explanation of flows, tasks, and its modern approach to workflow
+orchestration. Examples relevant to AI integration.
+Luigi: Overview of its pipeline construction and dependency management
+features.
+## Environment Management:
+Using dotenv for secure API key management.
+Importance of virtual environments (venv, conda) for project isolation.
+Patterns and Architectures for Multi-AI Integration
+## Sequential Pipelines:
+The output of one AI tool directly feeds into the input of the next.
+Examples: Text generation followed by sentiment analysis, image captioning
+followed by style transfer.
+Python code examples demonstrating data passing between API calls.
+## Parallel Processing:
+Running multiple AI tasks concurrently and then combining their results.
+Examples: Generating multiple text variations and then selecting the best based
+on a quality metric.
+Using Python's threading or asyncio for parallel API calls.
+## Feedback Loops:
+The output of one AI tool is used to refine the prompt or parameters of a
+previous tool in an iterative process.
+Examples: Generating text, evaluating its coherence, and then re-prompting
+with feedback.
+Illustrative Python code demonstrating the iterative nature of feedback loops.
+## Dynamic Model Selection:
+Using a routing mechanism (potentially another AI model or a rule-based
+system) to choose the most appropriate AI tool for a given sub-task.
+Examples: Selecting between different summarization models based on
+document length or content type.
+Conceptual Python code outlining the decision-making process.
+## Hybrid Architectures: 
+Combining different patterns to create more sophisticated workflows.
+Practical Applications and Use Cases
+## Content Creation Workflows:
+Automated generation of blog posts, articles, social media content by
+combining LLMs, fact-checking tools, and SEO analysis.
+Python code snippets illustrating the integration steps.
+## Creative Image and Text Generation:
+Generating images based on detailed text descriptions and then refining the text
+based on the generated image.
+Integrating text-to-image and image analysis models.
+## Enhanced Customer Service:
+Combining chatbots with sentiment analysis and knowledge base retrieval for
+more effective and personalized interactions.
+## Research and Analysis:
+Automated extraction of information from documents using NLP tools,
+followed by analysis and summarization using LLMs.
+## Personalized Learning Experiences:
+Generating customized learning materials based on student performance data
+and adapting the content using different AI models.
+## Code Generation and Debugging:
+Using LLMs for code generation and integrating them with static analysis tools
+for automated quality checks.
+Challenges and Considerations
+## API Compatibility and Data Format Differences:
+Addressing inconsistencies in API structures, authentication methods, and data
+formats across different AI tools.
+Strategies for data transformation and mapping in Python.
+## Error Handling and Robustness:
+Implementing comprehensive error handling to manage API failures, network
+issues, and unexpected responses.
+Designing resilient workflows that can recover from errors.
+## Rate Limiting and Cost Management:
+Understanding and adhering to the rate limits of different AI APIs.
+Strategies for optimizing API usage and managing costs.
+## Security and Privacy:
+Securely handling API keys and sensitive data.
+Considering the privacy implications of processing data through multiple AI
+services.
+## Complexity and Maintainability:
+Managing the complexity of integrated workflows.
+Writing clean, modular, and well-documented Python code for maintainability.
+Ethical Considerations:
+Addressing potential biases in the integrated AI system.
+Ensuring responsible use of AI-generated content and insights.
+Advanced Techniques and Future Trends
+## Prompt Chaining and Prompt Engineering for Integrated Systems:
+Designing prompts that effectively guide the interaction between multiple AI
+tools.
+Strategies for optimizing prompts at each stage of the workflow.
+## Using Meta-Prompting or Orchestrator Models:
+Employing a central AI model to manage and direct the activities of other
+specialized AI tools.
+## Low-Code/No-Code Platforms for AI Integration:
+Exploring emerging platforms that simplify the integration process without
+extensive coding.
+Discussing the trade-offs between code-based and no-code solutions.
+## The Role of AI Agents and Autonomous Systems:
+Considering how multi-AI integration contributes to the development of more
+autonomous and intelligent AI agents.
+## Future Directions in AI Integration:
+Potential advancements in API standardization, interoperability, and AI
+collaboration.
+The impact of new AI modalities and capabilities on integration strategies.
+Python Code Examples for Automated Multi-AI Too Integration
 ```
-pip install openai anthropic cohere requests aiohttp numpy scikit-learn pandas jinja2
-# Optional but useful:
-pip install textstat
-```
-
-(If a package is missing, the script falls back to simpler metrics.)
-
----
-
-# Configuration (environment variables)
-
-Set API keys for providers you want to use:
-
-* OpenAI (ChatGPT): `OPENAI_API_KEY`
-* Anthropic (Claude): `ANTHROPIC_API_KEY`
-* Cohere: `COHERE_API_KEY`
-* Hugging Face (for hosted Meta/LLaMA or other HF models): `HF_API_KEY`
-* Google Bard: currently has no official public API — the adapter is a placeholder for an integration you choose.
-
-You can export them in your shell before running:
-
-```bash
-export OPENAI_API_KEY="sk-..."
-export ANTHROPIC_API_KEY="claude-..."
-export COHERE_API_KEY="cohere-..."
-export HF_API_KEY="hf_..."
-```
-
----
-
-# Code: `ai_orchestrator.py`
-
-Copy this into a file and run `python ai_orchestrator.py`. The script will run in mock mode if keys are missing.
-
-```python
-"""
-ai_orchestrator.py
-Multi-AI adapter orchestration, evaluation, and report generation.
-Author: (template)
-"""
-
-import os
-import time
-import json
-import csv
-import math
-import asyncio
-from typing import Dict, Any, List, Optional
-from dataclasses import dataclass, asdict
-
-# Networking libraries
 import requests
-
-# Optional imports for better metrics. We import inside functions to allow graceful degradation.
-try:
-    import numpy as np
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.metrics.pairwise import cosine_similarity
-    SKLEARN_AVAILABLE = True
-except Exception:
-    SKLEARN_AVAILABLE = False
-
-try:
-    import pandas as pd
-    PANDAS_AVAILABLE = True
-except Exception:
-    PANDAS_AVAILABLE = False
-
-try:
-    import textstat
-    TEXTSTAT_AVAILABLE = True
-except Exception:
-    TEXTSTAT_AVAILABLE = False
-
-# -------------------------
-# Adapters
-# -------------------------
-class BaseAIAdapter:
-    """Abstract adapter. Subclass to integrate a real provider."""
-    name = "base-mock"
-    def __init__(self, config: Dict[str, Any]):
-        self.config = config
-
-    def is_configured(self) -> bool:
-        """Return True if adapter has needed credentials"""
-        return True
-
-    def send_prompt(self, prompt: str, **kwargs) -> Dict[str, Any]:
-        """
-        Send prompt and return a dict: { 'text': str, 'meta': {...} }
-        Synchronous interface for simplicity. Can be overridden with async logic.
-        """
-        return {"text": f"[MOCK reply from {self.name}] {prompt[:120]}", "meta": {"mock": True}}
-
-# --- OpenAI ChatGPT adapter ---
-class OpenAIAdapter(BaseAIAdapter):
-    name = "openai-chatgpt"
-    def __init__(self, config: Dict[str, Any]):
-        super().__init__(config)
-        self.api_key = config.get("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY")
-        try:
-            import openai
-            self.openai = openai
-            if self.api_key:
-                self.openai.api_key = self.api_key
-        except Exception:
-            self.openai = None
-
-    def is_configured(self) -> bool:
-        return bool(self.api_key and self.openai)
-
-    def send_prompt(self, prompt: str, **kwargs):
-        if not self.is_configured():
-            return super().send_prompt(prompt, **kwargs)
-        # Use Chat Completions (gpt-4o or gpt-4o-mini) if available, else fallback to completions
-        model = kwargs.get("model") or "gpt-4o-mini"
-        try:
-            # Use ChatCompletion if available
-            resp = self.openai.ChatCompletion.create(
-                model=model,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.2,
-                max_tokens=600,
-            )
-            text = resp["choices"][0]["message"]["content"]
-            meta = {"provider": "openai", "model": model, "raw": resp}
-            return {"text": text, "meta": meta}
-        except Exception as e:
-            # Fallback to Completion endpoint
-            try:
-                resp = self.openai.Completion.create(
-                    model="text-davinci-003",
-                    prompt=prompt,
-                    max_tokens=600,
-                    temperature=0.2,
-                )
-                text = resp["choices"][0]["text"]
-                return {"text": text, "meta": {"provider": "openai", "raw": resp}}
-            except Exception as _e:
-                return {"text": f"[openai error: {_e}] Mock fallback.", "meta": {"error": str(_e)}}
-
-# --- Anthropic (Claude) adapter ---
-class AnthropicAdapter(BaseAIAdapter):
-    name = "anthropic-claude"
-    def __init__(self, config: Dict[str, Any]):
-        super().__init__(config)
-        self.api_key = config.get("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_API_KEY")
-        self.base_url = "https://api.anthropic.com/v1/complete"
-        self.headers = {"x-api-key": self.api_key, "Content-Type": "application/json"} if self.api_key else {}
-
-    def is_configured(self) -> bool:
-        return bool(self.api_key)
-
-    def send_prompt(self, prompt: str, **kwargs):
-        if not self.is_configured():
-            return super().send_prompt(prompt, **kwargs)
-        payload = {
-            "model": kwargs.get("model", "claude-2.1"),
-            "prompt": prompt,
-            "max_tokens_to_sample": 512,
-            "temperature": 0.2,
-        }
-        try:
-            r = requests.post(self.base_url, headers=self.headers, json=payload, timeout=30)
-            r.raise_for_status()
-            data = r.json()
-            # Anthropic's response format varies; try to extract text
-            text = data.get("completion") or data.get("text") or json.dumps(data)
-            return {"text": text, "meta": {"provider": "anthropic", "raw": data}}
-        except Exception as e:
-            return {"text": f"[anthropic error: {e}] Mock fallback.", "meta": {"error": str(e)}}
-
-# --- Cohere adapter ---
-class CohereAdapter(BaseAIAdapter):
-    name = "cohere"
-    def __init__(self, config: Dict[str, Any]):
-        super().__init__(config)
-        self.api_key = config.get("COHERE_API_KEY") or os.getenv("COHERE_API_KEY")
-        try:
-            import cohere
-            self.cohere = cohere
-            if self.api_key:
-                self.client = cohere.Client(self.api_key)
-            else:
-                self.client = None
-        except Exception:
-            self.cohere = None
-            self.client = None
-
-    def is_configured(self) -> bool:
-        return bool(self.api_key and self.client)
-
-    def send_prompt(self, prompt: str, **kwargs):
-        if not self.is_configured():
-            return super().send_prompt(prompt, **kwargs)
-        try:
-            resp = self.client.generate(model="command-xlarge-nightly", prompt=prompt, max_tokens=400, temperature=0.2)
-            text = resp.generations[0].text
-            return {"text": text, "meta": {"provider": "cohere", "raw": resp}}
-        except Exception as e:
-            return {"text": f"[cohere error: {e}] Mock fallback.", "meta": {"error": str(e)}}
-
-# --- Hugging Face / Meta LLaMA (inference API) adapter ---
-class HuggingFaceAdapter(BaseAIAdapter):
-    name = "huggingface"
-    def __init__(self, config: Dict[str, Any]):
-        super().__init__(config)
-        self.api_key = config.get("HF_API_KEY") or os.getenv("HF_API_KEY")
-        self.base_url = "https://api-inference.huggingface.co/models"
-        # Example model: "meta-llama/Llama-2-13b-chat-hf"
-        self.model = config.get("HF_MODEL") or os.getenv("HF_MODEL") or "meta-llama/Llama-2-7b-chat-hf"
-        self.headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
-
-    def is_configured(self) -> bool:
-        return bool(self.api_key)
-
-    def send_prompt(self, prompt: str, **kwargs):
-        if not self.is_configured():
-            return super().send_prompt(prompt, **kwargs)
-        url = f"{self.base_url}/{self.model}"
-        payload = {"inputs": prompt, "parameters": {"max_new_tokens": 512, "temperature": 0.2}}
-        try:
-            r = requests.post(url, headers=self.headers, json=payload, timeout=60)
-            r.raise_for_status()
-            data = r.json()
-            # HF returns a list or dict. Try to extract text
-            if isinstance(data, dict) and "generated_text" in data:
-                text = data["generated_text"]
-            elif isinstance(data, list) and len(data) > 0 and "generated_text" in data[0]:
-                text = data[0]["generated_text"]
-            else:
-                text = json.dumps(data)
-            return {"text": text, "meta": {"provider": "huggingface", "model": self.model, "raw": data}}
-        except Exception as e:
-            return {"text": f"[huggingface error: {e}] Mock fallback.", "meta": {"error": str(e)}}
-
-# --- Bard placeholder adapter (no official public API) ---
-class BardAdapter(BaseAIAdapter):
-    name = "bard"
-    def __init__(self, config: Dict[str, Any]):
-        super().__init__(config)
-        # Google Bard doesn't have an official public API at the time of writing.
-        # You may integrate via internal enterprise APIs or unofficial wrappers.
-        # For now, this is a placeholder/mock adapter.
-        self.configured = False
-
-    def is_configured(self) -> bool:
-        return False  # placeholder
-
-    def send_prompt(self, prompt: str, **kwargs):
-        # Just mock to allow pipeline tests
-        return {"text": f"[BARD MOCK] Condensed: {prompt[:140]}", "meta": {"provider": "bard", "mock": True}}
-
-# -------------------------
-# Utility metrics / analysis
-# -------------------------
-def tokenize(text: str):
-    # naive tokenization (split on whitespace and punctuation)
-    import re
-    tokens = re.findall(r"\w+", text.lower())
-    return tokens
-
-def jaccard_similarity(a: str, b: str) -> float:
-    ta, tb = set(tokenize(a)), set(tokenize(b))
-    if not ta and not tb:
-        return 1.0
-    if not ta or not tb:
-        return 0.0
-    inter = len(ta & tb)
-    union = len(ta | tb)
-    return inter / union
-
-def lexical_overlap(a: str, b: str) -> float:
-    # proportion of tokens of a appearing in b
-    ta = tokenize(a)
-    tb = set(tokenize(b))
-    if not ta:
-        return 0.0
-    return sum(1 for t in ta if t in tb) / len(ta)
-
-def cosine_similarity_tfidf(texts: List[str]) -> Optional[List[List[float]]]:
-    if not SKLEARN_AVAILABLE:
-        return None
-    vectorizer = TfidfVectorizer().fit_transform(texts)
-    mat = cosine_similarity(vectorizer)
-    return mat.tolist()
-
-def readability_score(text: str):
-    if TEXTSTAT_AVAILABLE:
-        try:
-            return {"flesch_kincaid_grade": textstat.flesch_kincaid_grade(text),
-                    "flesch_reading_ease": textstat.flesch_reading_ease(text)}
-        except Exception:
-            pass
-    # fallback: approximate by sentence and word counts
-    sentences = max(1, text.count(".") + text.count("!") + text.count("?"))
-    words = max(1, len(tokenize(text)))
-    avg_words_sentence = words / sentences
-    # crude proxy: longer sentences -> harder
-    return {"approx_avg_words_per_sentence": avg_words_sentence}
-
-# -------------------------
-# Orchestrator
-# -------------------------
-@dataclass
-class ResponseRecord:
-    provider: str
-    text: str
-    meta: Dict[str, Any]
-    tokens: int = 0
-    length_chars: int = 0
-
-    def compute_basic(self):
-        self.length_chars = len(self.text)
-        self.tokens = len(tokenize(self.text))
-
-class Orchestrator:
-    def __init__(self, adapters: List[BaseAIAdapter]):
-        self.adapters = adapters
-
-    def available_adapters(self):
-        return [a for a in self.adapters if a is not None]
-
-    def run(self, prompt: str, timeout: int = 60) -> Dict[str, ResponseRecord]:
-        results = {}
-        # Sequential for simplicity and portability; you can replace with asyncio for concurrency.
-        for adapter in self.available_adapters():
-            provider = adapter.name
-            try:
-                resp = adapter.send_prompt(prompt)
-                text = resp.get("text") if isinstance(resp, dict) else str(resp)
-                meta = resp.get("meta", {})
-                record = ResponseRecord(provider=provider, text=text, meta=meta)
-                record.compute_basic()
-                results[provider] = record
-                # small pause to be polite with APIs (and avoid rate-limits)
-                time.sleep(0.2)
-            except Exception as e:
-                results[provider] = ResponseRecord(provider=provider, text=f"[error: {e}]", meta={"error": str(e)})
-        return results
-
-# -------------------------
-# Evaluation & report generation
-# -------------------------
-def evaluate_responses(records: Dict[str, ResponseRecord]) -> Dict[str, Any]:
-    providers = list(records.keys())
-    texts = [records[p].text for p in providers]
-    # compute pairwise jaccard
-    pairwise_jaccard = {}
-    for i, p1 in enumerate(providers):
-        for j, p2 in enumerate(providers):
-            k = f"{p1}__vs__{p2}"
-            pairwise_jaccard[k] = jaccard_similarity(records[p1].text, records[p2].text)
-    # cosine matrix if possible
-    cos_matrix = None
-    if SKLEARN_AVAILABLE and len(texts) > 0:
-        try:
-            cos_matrix = cosine_similarity_tfidf(texts)
-        except Exception:
-            cos_matrix = None
-    # basic aggregate stats
-    lengths = {p: {"chars": records[p].length_chars, "tokens": records[p].tokens} for p in providers}
-    readability = {p: readability_score(records[p].text) for p in providers}
-    # simple consensus: choose the "median" response by length closeness to mean
-    mean_len = sum(v["chars"] for v in lengths.values()) / max(1, len(lengths))
-    def closeness(provider):
-        return abs(lengths[provider]["chars"] - mean_len)
-    consensus_provider = sorted(providers, key=closeness)[0] if providers else None
-
-    return {
-        "providers": providers,
-        "lengths": lengths,
-        "readability": readability,
-        "pairwise_jaccard": pairwise_jaccard,
-        "cosine_matrix": cos_matrix,
-        "consensus_provider": consensus_provider,
-    }
-
-def generate_insights(prompt: str, records: Dict[str, ResponseRecord], evals: Dict[str, Any]) -> str:
-    """
-    Create an actionable insight text from the evaluations.
-    """
-    providers = evals["providers"]
-    consensus = evals["consensus_provider"]
-    insight_lines = []
-    insight_lines.append(f"Prompt: {prompt}\n")
-    insight_lines.append("Summary of results:")
-    for p in providers:
-        rec = records[p]
-        insight_lines.append(f"- {p}: {rec.tokens} tokens, {rec.length_chars} chars. Preview: {rec.text[:200]!r}")
-    insight_lines.append("")
-    # Quality heuristic
-    insight_lines.append("Actionable insights:")
-    if consensus:
-        insight_lines.append(f"- The response from **{consensus}** is closest to the average length; consider it when you need a balanced reply.")
-    # identify high variance providers
-    lengths = {p: evals["lengths"][p]["chars"] for p in providers}
-    if providers:
-        maxp = max(lengths, key=lengths.get)
-        minp = min(lengths, key=lengths.get)
-        insight_lines.append(f"- {maxp} produced the longest answer; {minp} produced the shortest.")
-    # similarity notes
-    sim_scores = [(k, v) for k, v in evals["pairwise_jaccard"].items() if "__vs__" in k]
-    # pick top similar pair excluding identical
-    sim_scores_sorted = sorted(sim_scores, key=lambda kv: -kv[1])
-    if sim_scores_sorted:
-        top_pair, top_score = sim_scores_sorted[0]
-        insight_lines.append(f"- Highest lexical similarity observed: {top_pair} => Jaccard {top_score:.2f}")
-    # recommendations
-    insight_lines.append("- For production: use an ensemble rule (e.g., prefer responses from the provider with highest historic accuracy for your task).")
-    insight_lines.append("- If responses diverge, run an additional verifier prompt (fact-check) or ask providers to list sources/steps.")
-    return "\n".join(insight_lines)
-
-def save_report_csv(records: Dict[str, ResponseRecord], evals: Dict[str, Any], filename="ai_report.csv"):
-    rows = []
-    for p, rec in records.items():
-        rows.append({
-            "provider": p,
-            "text": rec.text,
-            "chars": rec.length_chars,
-            "tokens": rec.tokens,
-            "meta": json.dumps(rec.meta) if rec.meta else "",
-        })
-    with open(filename, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["provider", "chars", "tokens", "text", "meta"])
-        writer.writeheader()
-        for r in rows:
-            writer.writerow(r)
-    print(f"CSV report saved to {filename}")
-
-def save_report_html(records: Dict[str, ResponseRecord], evals: Dict[str, Any], filename="ai_report.html"):
-    # Minimal jinja-free HTML generation to avoid dependency; if jinja2 available, you may replace with template.
-    html = []
-    html.append("<html><head><meta charset='utf-8'><title>AI Orchestration Report</title></head><body>")
-    html.append("<h1>AI Orchestration Report</h1>")
-    html.append("<h2>Summary</h2>")
-    html.append("<pre>{}</pre>".format(json.dumps({k: evals.get(k) for k in ["consensus_provider"]}, indent=2)))
-    html.append("<h2>Responses</h2>")
-    for p, rec in records.items():
-        html.append(f"<h3>{p} ({rec.tokens} tokens, {rec.length_chars} chars)</h3>")
-        html.append("<pre>{}</pre>".format(rec.text.replace("<","&lt;").replace(">","&gt;")))
-    html.append("</body></html>")
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write("\n".join(html))
-    print(f"HTML report saved to {filename}")
-
-# -------------------------
-# Example usage script
-# -------------------------
-def build_adapters(config: Dict[str, Any]):
-    adapters = [
-        OpenAIAdapter(config),
-        AnthropicAdapter(config),
-        CohereAdapter(config),
-        HuggingFaceAdapter(config),
-        BardAdapter(config),
-    ]
-    return adapters
-
-def main_demo():
-    # Load config from environment (this is minimal)
-    config = {
-        "OPENAI_API_KEY": os.getenv("OPENAI_API_KEY"),
-        "ANTHROPIC_API_KEY": os.getenv("ANTHROPIC_API_KEY"),
-        "COHERE_API_KEY": os.getenv("COHERE_API_KEY"),
-        "HF_API_KEY": os.getenv("HF_API_KEY"),
-        "HF_MODEL": os.getenv("HF_MODEL"),  # optional
-    }
-    adapters = build_adapters(config)
-    orch = Orchestrator(adapters)
-
-    # Example Prompt: use case — Summarize + answer a technical question
-    prompt = (
-        "Task: 1) Summarize the following paragraph in 2-3 sentences.\n"
-        "Paragraph: Artificial Intelligence (AI) is transforming industries by enabling automation, improving decision-making, and optimizing workflows. "
-        "With advancements in machine learning, AI systems can analyze massive datasets, learn patterns, and assist in areas such as healthcare, finance, and education.\n\n"
-        "2) Answer the technical question: Explain how a high-pass filter works in signal processing (concise, 3-4 sentences, with a short example)."
-    )
-
-    print("Running orchestrator across adapters...")
-    records = orch.run(prompt)
-    print("Evaluating...")
-    evals = evaluate_responses(records)
-    insights = generate_insights(prompt, records, evals)
-
-    print("\n=== ACTIONABLE INSIGHTS ===\n")
-    print(insights)
-    # Save reports
-    save_report_csv(records, evals, filename="ai_orchestration_report.csv")
-    save_report_html(records, evals, filename="ai_orchestration_report.html")
-    # Optionally show JSON of evaluation
-    with open("ai_evaluation.json", "w", encoding="utf-8") as jf:
-        json.dump({"evals": evals, "providers": list(records.keys())}, jf, indent=2)
-    print("Evaluation JSON saved to ai_evaluation.json")
-
+import json
+import os
+from dotenv import load_dotenv
+load_dotenv()
+LLM_API_URL = os.getenv("LLM_API_URL")
+LLM_API_KEY = os.getenv("LLM_API_KEY")
+KEYWORD_API_URL = os.getenv("KEYWORD_API_URL")
+KEYWORD_API_KEY = os.getenv("KEYWORD_API_KEY")
+SOCIAL_MEDIA_API_URL = os.getenv("SOCIAL_MEDIA_API_URL")
+SOCIAL_MEDIA_API_KEY = os.getenv("SOCIAL_MEDIA_API_KEY")
+def generate_text(prompt):
+ headers = {"Authorization": f"Bearer {LLM_API_KEY}", "Content-Type":
+"application/json"}
+ data = {"prompt": prompt}
+ try:
+ response = requests.post(LLM_API_URL, headers=headers, json=data)
+ response.raise_for_status()
+ return response.json().get("generated_text")
+ except requests.exceptions.RequestException as e:
+ print(f"Error calling LLM: {e}")
+ return None
+def extract_keywords(text):
+ headers = {"Authorization": f"Bearer {KEYWORD_API_KEY}", "ContentType": "application/json"}
+ data = {"text": text}
+ try:
+ response = requests.post(KEYWORD_API_URL, headers=headers,
+json=data)
+ response.raise_for_status()
+ return response.json().get("keywords")
+ except requests.exceptions.RequestException as e:
+ print(f"Error calling Keyword Extractor: {e}")
+ return None
+def generate_social_media_post(keywords):
+ headers = {"Authorization": f"Bearer {SOCIAL_MEDIA_API_KEY}",
+"Content-Type": "application/json"}
+ data = {"keywords": keywords}
+ try:
+ response = requests.post(SOCIAL_MEDIA_API_URL, headers=headers,
+json=data)
+ response.raise_for_status()
+ return response.json().get("social_media_post")
+ except requests.exceptions.RequestException as e:
+ print(f"Error calling Social Media Generator: {e}")
+ return None
 if __name__ == "__main__":
-    main_demo()
-```
-
----
-
-# Notes, best practices & extensions
-
-* **Rate limits & retries**: The code uses simple sequential calls and small sleeps. In production, implement exponential backoff and async concurrency with `aiohttp` or `httpx`.
-* **Security**: Keep API keys out of source control. Use secrets management in production.
-* **Normalization**: Providers differ in style; you might request `format: json` in prompts so each returns structured fields (e.g., `{"summary":"...", "answer":"..."}`) to make comparison deterministic.
-* **Automated scoring**: For tasks with ground truth, compute ROUGE / BLEU / Exact Match. For open-ended tasks, build a verifier prompt that asks another model to fact-check or score the outputs.
-* **Ensembling**: You can combine provider outputs: majority-vote, longest-answer wins, prefer provider X for technical answers, or use a verifier model to pick the best.
-* **UI / Dashboard**: The saved HTML is minimal—plug into a Jinja2 template, or build a small streamlit app for interactive comparison.
-* **Provenance**: Keep the raw API response in `meta` for traceability and cost analysis.
-
----
-
-# Quick example run (what to expect)
-
-* If **no API keys** are present, adapters will return mocked responses and the script will still generate CSV/HTML and insights. This is useful for testing your pipeline.
-* If you set keys for one or more providers, those providers will be contacted and their responses used.
-
----
-  
-# Result: 
-Python code that integrates with multiple AI tools to automate the task of interacting with APIs, comparing outputs, and generating actionable insights with Multiple AI Tools is verified successfully
-
+ initial_prompt = "Write a short paragraph about the benefits of learning
+Python for AI."
+ generated_paragraph = generate_text(initial_prompt)
+ if generated_paragraph:
+ print(f"Generated Paragraph:\n{generated_paragraph}\n")
+ keywords = extract_keywords(generated_paragraph)
+ if keywords:
+ print(f"Extracted Keywords: {keywords}\n")
+ social_post = generate_social_media_post(keywords)
+ if social_post:
+ print(f"Generated Social Media Post:\n{social_post}")
+ ```
+# Advantages of Automated Multi-AI Tool Integration in
+## Prompt Engineering
+## Enhanced Task Performance and Accuracy:
+1. Synergistic Strengths: Combining the specialized capabilities of
+different AI models can lead to results that surpass what a single
+model can achieve. For example, using one model for creative text
+generation and another for fact-checking can produce more
+accurate and engaging content.
+2. Error Mitigation: One AI's weakness can be compensated by
+another's strength. For instance, a sentiment analyzer can flag
+potentially negative content generated by a language model,
+allowing for refinement.
+3. Improved Contextual Understanding: Integrating tools for
+knowledge retrieval or contextual analysis can provide language
+models with richer information, leading to more relevant and
+nuanced outputs.
+## Increased Efficiency and Automation:
+1. Streamlined Workflows: Automating the process of passing
+information between different AI tools eliminates manual
+intervention, saving time and effort.
+2. Scalability: Automated workflows can be easily scaled to handle
+larger volumes of prompts and more complex tasks.
+3. Reproducibility: Automated scripts ensure consistent execution
+of prompt engineering workflows, leading to reproducible results.
+## Greater Versatility and Flexibility:
+1. Tackling Complex Tasks: Multi-step workflows can address
+multifaceted problems that are beyond the scope of a single AI
+model.
+2. Customized Solutions: Integration allows for the creation of
+highly tailored solutions by selecting and combining the most
+suitable AI tools for specific needs.
+3. Experimentation and Innovation: Automation facilitates rapid
+experimentation with different AI combinations and prompt
+strategies, fostering innovation.
+## Novel Output Generation and Insights:
+1. Creative Synergies: Unexpected and creative outputs can
+emerge from the interaction of different AI models with diverse
+capabilities (e.g., generating text based on an image and then
+creating music inspired by the text).
+2. Deeper Analysis: Combining tools for text analysis, data
+visualization, and knowledge extraction can lead to more
+profound insights from textual data.
+# Disadvantages of Automated Multi-AI Tool Integration
+in Prompt Engineering
+## Increased Complexity:
+1. Development Overhead: Designing, implementing, and
+debugging integrated workflows can be significantly more
+complex than working with a single AI model.
+2. Maintenance Challenges: Changes in the APIs or functionalities
+of individual AI tools can break the integration and require
+ongoing maintenance.
+## API Compatibility and Data Handling Issues:
+1. Inconsistent Interfaces: Different AI tools often have varying
+API structures, authentication methods, and data formats,
+requiring careful handling and transformation.
+2. Data Serialization and Deserialization: Converting data
+between different formats (e.g., JSON, XML, plain text) can
+introduce complexities and potential errors.
+## Error Propagation and Debugging:
+1. Chain Reactions: Errors in one part of the integrated workflow
+can propagate to subsequent stages, making debugging more
+challenging.
+2. Identifying Failure Points: Pinpointing the source of an issue in
+a multi-step process can be difficult.
+## Cost and Resource Management:
+1. Multiple API Costs: Using multiple AI services can lead to
+higher overall costs, especially with usage-based pricing
+models.
+2. Increased Computational Resources: Running complex
+integrated workflows might require more computational
+resources.
+## Latency and Performance:
+1. Increased Processing Time: Sequential execution of multiple
+API calls can increase the overall processing time.
+2. Network Dependencies: The performance of the integrated
+system depends on the reliability and speed of the network
+connections to the different AI services.
+## Security and Privacy Concerns:
+1. Data Sharing Across Platforms: Passing data between different
+AI services raises security and privacy considerations, especially
+with sensitive information.
+2. Managing Multiple API Keys: Securely managing and rotating
+API keys for various services is crucial.
+# Applications of Automated Multi-AI Tool Integration in
+Prompt Engineering
+## Automated Content Creation and Refinement:
+1. Generating initial drafts of articles or marketing copy using
+LLMs.
+2. Using grammar and style checking tools for automated editing.
+3. Employing sentiment analysis to gauge the tone and make
+adjustments.
+4. Integrating SEO analysis tools to optimize content for search
+engines.
+## Enhanced Creative Generation:
+1. Generating text descriptions and then using them to create images
+with AI art generators.
+2. Using text analysis to extract themes or emotions from a piece of
+writing and then generating music based on those insights.
+3. Iteratively refining both text and visual outputs through feedback
+loops between different generative models.
+## Intelligent Information Extraction and Summarization:
+1. Using NLP tools to extract key entities and relationships from
+large documents.
+2. Feeding this structured information into a summarization model to
+generate concise summaries.
+3. Employing question-answering models to extract specific
+information based on user queries.
+## Personalized and Adaptive Learning Systems:
+1. Generating educational content tailored to individual student
+needs using LLMs.
+2. Integrating assessment tools to evaluate student understanding.
+3. Using feedback from assessment to dynamically adjust the content
+and difficulty level.
+## Automated Customer Service and Chatbots:
+1. Using LLMs for natural language understanding and response
+generation in chatbots.
+2. Integrating sentiment analysis to detect customer frustration and
+escalate issues appropriately.
+3. Connecting to knowledge bases and external APIs to provide
+comprehensive information.
+## Code Generation and Testing:
+1. Using LLMs to generate code snippets based on natural language
+descriptions.
+2. Integrating static analysis tools to automatically identify potential
+bugs and security vulnerabilities.
+3. Employing testing frameworks to automatically run generated
+code and verify its correctness.
+## Conclusion
+Summarize the key benefits and challenges of automated multi-AI tool
+integration using Python in prompt engineering.
+Reiterate the potential for this approach to unlock new levAels of creativity,
+efficiency, and problem-solving capabilities.
+Offer a final perspective on the future of AI integration in the field of prompt
+engineering.
